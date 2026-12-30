@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-canvas: #F6F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EFF2EC;
+  --color-border-hairline: #DDE2DA;
+  --color-ink: #142018;
+  --color-ink-muted: #4E5F54;
+  --color-ink-quiet: #6A7B70;
+
+  --color-cane: #1A6B3C;
+  --color-cane-hover: #145630;
+  --color-cane-soft: #E8F2EC;
+
+  --color-water: #1B6B8A;
+  --color-water-soft: #E6F1F5;
+
+  --color-warn: #B86E0A;
+  --color-warn-soft: #FBF3E4;
+
+  --color-alert: #BE3426;
+  --color-alert-soft: #FBEAE8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, input, select, textarea {
+    &:focus-visible {
+      outline: 2px solid #1A6B3C;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle toast slide-in using compositor-only transform/opacity */
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toast-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

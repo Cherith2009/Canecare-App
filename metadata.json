@@ -1,0 +1,6 @@
+{
+  "name": "CaneCare",
+  "description": "Smart sugarcane irrigation management with live soil health monitoring, adaptive scheduling, water usage reporting, and real-time field alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
